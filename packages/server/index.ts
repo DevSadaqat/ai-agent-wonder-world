@@ -8,13 +8,13 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 app.get('/', (req: Request, res: Response) => {
-  res.send(`Hello World via Bun! :) ${process.env.OPENAI_API_KEY}`);
+   res.send(`Hello World via Bun! :) ${process.env.OPENAI_API_KEY}`);
 });
 
 app.get('/api/hello', (req: Request, res: Response) => {
-  res.json({ message: 'Hello :)' });
+   res.json({ message: 'Hello :)' });
 });
 
 app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
+   console.log(`Server is running on http://localhost:${port}`);
 });
