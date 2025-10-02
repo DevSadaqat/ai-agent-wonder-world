@@ -1,4 +1,4 @@
-import { conversationRepository } from '../repositories/coversation.repositery';
+import { conversationRepository } from '../repositories/conversation.repository';
 import { OpenAI } from 'openai';
 
 const client = new OpenAI({
@@ -17,10 +17,10 @@ export const chatService = {
       conversationId: string
    ): Promise<ChatResponse> {
       const response = await client.responses.create({
-         model: 'gpt-4o-minisssf',
+         model: 'gpt-4o-mini',
          input: prompt,
          temperature: 0.2,
-         max_output_tokens: 100,
+         max_output_tokens: 200,
          previous_response_id:
             conversationRepository?.getLastResponseId(conversationId),
       });
